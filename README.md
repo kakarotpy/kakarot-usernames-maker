@@ -1,112 +1,180 @@
-<div align="center">KAKAROT USERNAMES MAKER
+<div align="center">
 
-A Lightweight, Secure & Customizable Username Generator
+# KAKAROT USERNAMES MAKER
+
+### A Lightweight, Secure & Customizable Username Generator
 
 Generate unique usernames with customizable length ranges, cryptographically strong randomness, and automatic TXT export.
 
-<br>""Python" (https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)" (https://www.python.org/)
-""License" (https://img.shields.io/badge/License-Apache--2.0-blue?style=for-the-badge)" (LICENSE)
-""Platform" (https://img.shields.io/badge/Platform-Cross--Platform-green?style=for-the-badge)" (#compatibility)
-""Dependencies" (https://img.shields.io/badge/Dependencies-None-success?style=for-the-badge)" (#requirements)
+<br>
 
-"GitHub Repository" (https://github.com/kakarotpy/kakarot-usernames-maker)
+[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue?style=for-the-badge)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Cross--Platform-green?style=for-the-badge)](#compatibility)
+[![Dependencies](https://img.shields.io/badge/Dependencies-None-success?style=for-the-badge)](#requirements)
 
-</div>---
+[GitHub Repository](https://github.com/kakarotpy/kakarot-usernames-maker)
 
-Overview
+</div>
 
-KAKAROT USERNAMES MAKER is a Python-based command-line utility designed to generate unique, randomly constructed usernames.
+---
 
-With customizable length ranges, configurable generation quantities, and automatic file export, it provides a simple and efficient way to generate username collections.
+## Overview
 
-Features
+**KAKAROT USERNAMES MAKER v1.0** is a Python command-line application for generating unique usernames in a configurable character-length range.
 
-- Custom Length Range: Define minimum and maximum username lengths.
-- Flexible Generation: Generate your desired number of usernames.
-- Duplicate Prevention: Prevent duplicate usernames within each generation.
-- Secure Randomization: Uses Python's built-in "secrets" module.
-- Universal Character Set: Lowercase English letters and numeric characters.
-- Letter Prefix: Every username starts with a letter.
-- TXT Export: Automatically saves generated usernames to a text file.
-- Custom Output Filename: Choose your preferred output filename.
-- Colored CLI: Clean and readable terminal interface.
-- Generation Statistics: Displays generation count, length range, execution time, and output location.
-- Cross-Platform: Compatible with Windows, Linux, macOS, and Android Termux.
-- Zero Dependencies: No external Python packages required.
+Choose the minimum and maximum length, specify how many usernames to generate, and save the results to a TXT file.
 
-Requirements
+The generator calculates the available combinations before starting. It also selects unused combinations directly instead of repeatedly generating random strings and retrying collisions. This prevents the application from getting stuck when the requested quantity approaches the available capacity.
+
+## Features
+
+- **Custom length range:** Choose a minimum and maximum length from 3 to 20 characters.
+- **Configurable quantity:** Choose how many usernames to generate.
+- **Capacity validation:** Calculates the exact number of possible usernames before generation.
+- **Guaranteed uniqueness:** Does not generate duplicate usernames within a run.
+- **Secure randomness:** Uses Python's built-in `secrets` module.
+- **Consistent format:** Lowercase English letters and digits, with a letter as the first character.
+- **TXT export:** Saves one username per line.
+- **Custom output filename:** Choose the name of the output file.
+- **Colored CLI:** Displays a formatted terminal interface.
+- **Generation summary:** Shows the generated count, length range, uniqueness, elapsed time, and output path.
+- **No third-party dependencies:** Uses only the Python standard library.
+
+## Requirements
 
 - Python 3.8 or newer.
-- No third-party dependencies.
+- No external packages.
 
-Installation
+## Installation
 
-1. Clone the Repository
+Clone the repository:
 
+```bash
 git clone https://github.com/kakarotpy/kakarot-usernames-maker.git
+```
 
-2. Navigate to the Project Directory
+Navigate to the project directory:
 
+```bash
 cd kakarot-usernames-maker
+```
 
-3. Run the Application
+Run the application:
 
+```bash
 python main.py
+```
 
-For Linux:
+On systems where Python 3 is invoked with `python3`:
 
+```bash
 python3 main.py
+```
 
-Usage
+## Usage
 
-Launch the generator:
+Start the application:
 
+```bash
 python main.py
+```
 
-The application will interactively request your generation settings.
+The CLI will ask for three settings.
 
-1. Username Length Range
+### 1. Username length range
 
-Choose the minimum and maximum username lengths.
+Enter two numbers separated by a space: the minimum length followed by the maximum length.
 
-Example:
-
+```text
 [?] Username length range (e.g. 3 7): 3 7
+```
 
-This generates usernames with randomly selected lengths between 3 and 7 characters.
+Each generated username will have a length between 3 and 7 characters, inclusive.
 
-Input| Result
-"3 3"| Exactly 3 characters
-"3 7"| Between 3 and 7 characters
-"5 10"| Between 5 and 10 characters
-"8 15"| Between 8 and 15 characters
+| Input | Result |
+|---|---|
+| `3 3` | Exactly 3 characters |
+| `3 7` | Between 3 and 7 characters |
+| `5 10` | Between 5 and 10 characters |
+| `8 15` | Between 8 and 15 characters |
 
-2. Number of Usernames
+The supported range is 3–20 characters.
 
-Specify how many usernames you want to generate.
+### 2. Number of usernames
 
-Example:
+Enter the number of unique usernames to generate.
 
+```text
 [?] Number of usernames: 10000
+```
 
-3. Output Filename
+The application calculates the available capacity for the selected length range and rejects quantities that exceed it. The maximum generation request is 10,000,000 usernames.
 
-Choose your preferred output filename.
+### 3. Output filename
 
-Example:
+Enter a filename for the TXT output:
 
+```text
 [?] Output filename [usernames.txt]: my_usernames
+```
 
-The ".txt" extension is added automatically when necessary.
+The `.txt` extension is added automatically when it is missing. Press Enter to use `usernames.txt`.
 
-Press Enter to use the default filename.
+## Username Format
 
-Output Preview
+Generated usernames follow these rules:
 
-After generation, the application displays a summary containing generation statistics.
+| Property | Format |
+|---|---|
+| First character | Lowercase English letter (`a-z`) |
+| Remaining characters | Lowercase letters (`a-z`) and digits (`0-9`) |
+| Minimum length | 3 characters |
+| Maximum length | 20 characters |
+| Special characters | Not used |
+| Duplicates | Not generated within the same run |
+
+This conservative character set is intended to improve compatibility with username fields across services. Every platform has its own validation rules, so acceptance cannot be guaranteed.
+
+## Capacity Validation
+
+The generator calculates the exact number of possible usernames for the selected length range.
+
+For a fixed length `L`, the number of possible usernames is:
+
+```text
+26 × 36^(L - 1)
+```
+
+The first character has 26 possible lowercase letters. Every remaining character has 36 possible values: 26 letters and 10 digits.
+
+For a range of lengths, the capacities for each allowed length are added together.
+
+For example, selecting `3 3` allows:
+
+```text
+26 × 36² = 33,696 unique usernames
+```
+
+A request above the available capacity is rejected before generation. The generator selects unused combinations directly, so it does not depend on an endless retry loop when the available username space becomes full.
+
+## Output
+
+Generated usernames are saved in a plain-text file, one username per line.
 
 Example:
 
+```text
+k4a
+m82x
+a9k2p
+z7m4q1
+b8x2k9a
+```
+
+After saving, the CLI displays a summary similar to:
+
+```text
 ========== GENERATION COMPLETE ==========
 
 [+] Generated  : 10000
@@ -125,84 +193,68 @@ Example:
   ... and 9995 more
 
 ========================================
+```
 
-All generated usernames are saved in a standard TXT file, with one username per line.
+The values above are illustrative; actual usernames and execution time will vary.
 
-Username Format
+## Compatibility
 
-Generated usernames follow a restricted character format designed to maximize compatibility.
+| Platform | Support |
+|---|---|
+| Windows | Supported |
+| Linux | Supported |
+| macOS | Supported |
+| Android (Termux) | Supported |
 
-Property| Format
-First character| Lowercase letter ("a-z")
-Remaining characters| Lowercase letters and digits
-Minimum length| 3
-Maximum length| 20
-Special characters| Not included
-Duplicate usernames| Prevented
+## Project Structure
 
-Note: Username restrictions vary between platforms. This format does not guarantee acceptance on every service. The generator does not check username availability.
-
-Project Structure
-
+```text
 kakarot-usernames-maker/
-│
 ├── main.py
 ├── README.md
-├── LICENSE
-└── usernames.txt
+└── LICENSE
+```
 
-"usernames.txt" is generated automatically when the application runs using the default output filename.
+The TXT output file is created when the application runs and is not required for installation.
 
-Compatibility
+## Limitations
 
-Operating System| Support
-Windows| Supported
-Linux| Supported
-macOS| Supported
-Android (Termux)| Supported
+- Username length must be between 3 and 20 characters.
+- The application generates usernames but does not check whether they are available on external platforms.
+- Uniqueness is guaranteed within one generation run.
+- The maximum generation request is 10,000,000 usernames.
+- Large generation requests can require substantial memory and disk space.
 
-Security & Randomness
+## License
 
-KAKAROT USERNAMES MAKER uses Python's built-in "secrets" module for random character selection.
+This project is licensed under the **Apache License, Version 2.0**.
 
-Unlike ordinary pseudo-random generation, "secrets" is designed to provide cryptographically strong randomness.
+You may use, modify, distribute, and sublicense this software under the terms of the license.
 
-Duplicate prevention is implemented using Python sets.
+See the [LICENSE](LICENSE) file for the complete license text.
 
-Limitations
-
-- Minimum username length: 3 characters.
-- Maximum username length: 20 characters.
-- Username availability is not verified.
-- Uniqueness is guaranteed within each generation.
-- Large generation requests may require additional memory.
-
-License
-
-This project is licensed under the Apache License, Version 2.0.
-
-You are free to use, modify, distribute, and sublicense this software under the terms and conditions of the license.
-
-See the "LICENSE" (LICENSE) file for the complete license text.
-
-SPDX-License-Identifier: "Apache-2.0"
+**SPDX-License-Identifier:** `Apache-2.0`
 
 Copyright © 2026 KAKAROT
 
-Author
+## Author
 
-<div align="center">KAKAROT
+<div align="center">
 
-""GitHub" (https://img.shields.io/badge/GitHub-kakarotpy-181717?style=for-the-badge&logo=github)" (https://github.com/kakarotpy)
+### KAKAROT
 
-Project: KAKAROT USERNAMES MAKER
+[![GitHub](https://img.shields.io/badge/GitHub-kakarotpy-181717?style=for-the-badge&logo=github)](https://github.com/kakarotpy)
 
-Repository: "github.com/kakarotpy/kakarot-usernames-maker" (https://github.com/kakarotpy/kakarot-usernames-maker)
+[github.com/kakarotpy/kakarot-usernames-maker](https://github.com/kakarotpy/kakarot-usernames-maker)
 
-</div>---
+</div>
 
-<div align="center">KAKAROT USERNAMES MAKER
+---
 
-Simple. Fast. Random. Unique.
+<div align="center">
+
+**KAKAROT USERNAMES MAKER**
+
+*Simple. Fast. Random. Unique.*
 
 </div>
